@@ -1,0 +1,704 @@
+{
+  "app": "adeebtechlab-web",
+  "version": 1,
+  "updatedAt": 1792195200000,
+  "settings": {
+    "companyName": "Adeeb Technology Lab",
+    "tagline": "Web Development / Software House",
+    "established": 2016,
+    "heroTitle": "Websites and web apps that grow your business.",
+    "heroText": "We design, build and maintain fast, mobile-friendly websites for shops, schools and companies in Pakistan and abroad. You get a site that looks great on every screen and is easy to update.",
+    "heroWords": [
+      "business websites",
+      "online stores",
+      "web applications",
+      "admin dashboards",
+      "landing pages"
+    ],
+    "whatsappNumber": "923092333121",
+    "whatsappDisplay": "+92 309 2333121",
+    "whatsappMessage": "Hi Adeeb Technology Lab, I'd like to discuss a website.",
+    "email": "info.AdeebTechLab@gmail.com",
+    "hours": "Mon to Sat, 10 AM to 10 PM",
+    "offices": [
+      {
+        "city": "Bahawalpur",
+        "address": "Bhatta No. 1 Chowk, Gulberg Road, Abbas Colony St No. 2, Bahawalpur",
+        "phone": "0339 3900444"
+      },
+      {
+        "city": "Islamabad",
+        "address": "Lane F, Ghora Sardar Road, Mehrban Town Block C, Islamabad",
+        "phone": "0309 2333121"
+      }
+    ],
+    "socials": [
+      {
+        "name": "LinkedIn",
+        "icon": "linkedin",
+        "url": "https://www.linkedin.com/company/AdeebTechnologyLab/"
+      },
+      {
+        "name": "Facebook",
+        "icon": "facebook",
+        "url": "https://www.facebook.com/AdeebTechnologyLab"
+      },
+      {
+        "name": "Instagram",
+        "icon": "instagram",
+        "url": "https://www.instagram.com/adeebtechlab/"
+      },
+      {
+        "name": "YouTube",
+        "icon": "youtube",
+        "url": "https://www.youtube.com/AdeebTechnologyLab"
+      },
+      {
+        "name": "GitHub",
+        "icon": "github",
+        "url": "https://github.com/AdeebTechLab"
+      },
+      {
+        "name": "X",
+        "icon": "x",
+        "url": "https://x.com/AdeebTechLab"
+      },
+      {
+        "name": "TikTok",
+        "icon": "tiktok",
+        "url": "https://www.tiktok.com/@adeebtechnologylab"
+      }
+    ],
+    "ceo": {
+      "name": "Salman Adeeb",
+      "role": "CEO & Founder",
+      "photo": "https://adeeb-technology-lab-website.vercel.app/assets/salmanadeeb.jpeg",
+      "bio": "I am the CEO of Adeeb Technology Lab. I'm a developer, graphic designer, video editor and cybersecurity expert, and I have been working in technology for almost eight years.\n\nI have worked with organisations including IUB, AndroidBull, Raham TV and GCT Bahawalpur. Today our team builds websites and web applications for businesses, schools and startups, from the first idea to launch and beyond.",
+      "highlights": [
+        "Founded Adeeb Technology Lab in 2016",
+        "Developer, designer and cybersecurity expert",
+        "Offices in Bahawalpur and Islamabad"
+      ],
+      "portfolioUrl": "https://portfolio-website-single-page-3-d.vercel.app/",
+      "linkedinUrl": ""
+    },
+    "process": [
+      {
+        "title": "Discuss your idea",
+        "text": "Tell us about your business on WhatsApp or a call. We understand your goals, your customers and the pages you need."
+      },
+      {
+        "title": "Plan and design",
+        "text": "We plan the pages and features, then design the screens. You approve the look before we write any code."
+      },
+      {
+        "title": "Develop",
+        "text": "We build your website or web app with modern technology and share progress links so you can follow along."
+      },
+      {
+        "title": "Test",
+        "text": "We test on phones, tablets and computers, check speed and forms, and fix every issue before launch."
+      },
+      {
+        "title": "Launch",
+        "text": "We connect your domain, put the site live and show you how to manage your content."
+      },
+      {
+        "title": "Support and maintenance",
+        "text": "We stay available for updates, backups, security fixes and new features after launch."
+      }
+    ]
+  },
+  "services": [
+    {
+      "id": "svc-business-websites",
+      "slug": "business-websites",
+      "name": "Business Websites",
+      "icon": "globe",
+      "description": "Professional websites for shops, clinics, salons, schools and companies that bring in enquiries.",
+      "order": 1
+    },
+    {
+      "id": "svc-web-applications",
+      "slug": "web-applications",
+      "name": "Web Applications",
+      "icon": "app-window",
+      "description": "Custom web apps built around how your business works, from bookings to billing.",
+      "order": 2
+    },
+    {
+      "id": "svc-ecommerce-stores",
+      "slug": "ecommerce-stores",
+      "name": "E-commerce Stores",
+      "icon": "shopping-cart",
+      "description": "Online stores with products, cart, orders and payments, custom built or on Shopify.",
+      "order": 3
+    },
+    {
+      "id": "svc-landing-pages",
+      "slug": "landing-pages",
+      "name": "Landing Pages",
+      "icon": "target",
+      "description": "Focused one-page sites for ads, launches and campaigns that turn visitors into leads.",
+      "order": 4
+    },
+    {
+      "id": "svc-portals-lms",
+      "slug": "portals-lms",
+      "name": "Portals & LMS",
+      "icon": "graduation-cap",
+      "description": "Student portals, learning systems and member areas with logins and dashboards.",
+      "order": 5
+    },
+    {
+      "id": "svc-admin-dashboards",
+      "slug": "admin-dashboards",
+      "name": "Admin Panels & Dashboards",
+      "icon": "layout-dashboard",
+      "description": "Simple panels to manage your content, orders, users and reports without code.",
+      "order": 6
+    },
+    {
+      "id": "svc-ui-ux-design",
+      "slug": "ui-ux-design",
+      "name": "UI/UX Design",
+      "icon": "pen-tool",
+      "description": "Clean, easy-to-use screens, designed and approved before development starts.",
+      "order": 7
+    },
+    {
+      "id": "svc-website-redesign",
+      "slug": "website-redesign",
+      "name": "Website Redesign",
+      "icon": "refresh",
+      "description": "Turn an old or slow website into a modern, mobile-friendly one.",
+      "order": 8
+    },
+    {
+      "id": "svc-website-maintenance",
+      "slug": "website-maintenance",
+      "name": "Website Maintenance",
+      "icon": "wrench",
+      "description": "Updates, backups, security fixes and content changes after launch.",
+      "order": 9
+    },
+    {
+      "id": "svc-seo-performance",
+      "slug": "seo-performance",
+      "name": "SEO & Speed Optimization",
+      "icon": "gauge",
+      "description": "Faster pages and technical SEO, so customers find you on Google.",
+      "order": 10
+    },
+    {
+      "id": "svc-hosting-deployment",
+      "slug": "hosting-deployment",
+      "name": "Domain, Hosting & Deployment",
+      "icon": "server",
+      "description": "Domain, hosting and SSL set up and connected for you.",
+      "order": 11
+    },
+    {
+      "id": "svc-api-integrations",
+      "slug": "api-integrations",
+      "name": "API & Integrations",
+      "icon": "plug",
+      "description": "Connect payment gateways, WhatsApp, maps, forms and other tools to your site.",
+      "order": 12
+    }
+  ],
+  "technologies": [
+    {
+      "id": "tech-html5",
+      "name": "HTML5",
+      "icon": "html5",
+      "group": "Frontend",
+      "order": 1,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-css",
+      "name": "CSS",
+      "icon": "css",
+      "group": "Frontend",
+      "order": 2,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-javascript",
+      "name": "JavaScript",
+      "icon": "javascript",
+      "group": "Frontend",
+      "order": 3,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-typescript",
+      "name": "TypeScript",
+      "icon": "typescript",
+      "group": "Frontend",
+      "order": 4,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-react",
+      "name": "React",
+      "icon": "react",
+      "group": "Frontend",
+      "order": 5,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-nextjs",
+      "name": "Next.js",
+      "icon": "nextjs",
+      "group": "Frontend",
+      "order": 6,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-tailwindcss",
+      "name": "Tailwind CSS",
+      "icon": "tailwindcss",
+      "group": "Frontend",
+      "order": 7,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-bootstrap",
+      "name": "Bootstrap",
+      "icon": "bootstrap",
+      "group": "Frontend",
+      "order": 8,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-nodejs",
+      "name": "Node.js",
+      "icon": "nodejs",
+      "group": "Backend & Database",
+      "order": 9,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-express",
+      "name": "Express",
+      "icon": "express",
+      "group": "Backend & Database",
+      "order": 10,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-firebase",
+      "name": "Firebase",
+      "icon": "firebase",
+      "group": "Backend & Database",
+      "order": 11,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-mongodb",
+      "name": "MongoDB",
+      "icon": "mongodb",
+      "group": "Backend & Database",
+      "order": 12,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-mysql",
+      "name": "MySQL",
+      "icon": "mysql",
+      "group": "Backend & Database",
+      "order": 13,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-php",
+      "name": "PHP",
+      "icon": "php",
+      "group": "Backend & Database",
+      "order": 14,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-wordpress",
+      "name": "WordPress",
+      "icon": "wordpress",
+      "group": "CMS & E-commerce",
+      "order": 15,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-shopify",
+      "name": "Shopify",
+      "icon": "shopify",
+      "group": "CMS & E-commerce",
+      "order": 16,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-woocommerce",
+      "name": "WooCommerce",
+      "icon": "woocommerce",
+      "group": "CMS & E-commerce",
+      "order": 17,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-blogger",
+      "name": "Blogger",
+      "icon": "blogger",
+      "group": "CMS & E-commerce",
+      "order": 18,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-figma",
+      "name": "Figma",
+      "icon": "figma",
+      "group": "Design & Tools",
+      "order": 19,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-git",
+      "name": "Git",
+      "icon": "git",
+      "group": "Design & Tools",
+      "order": 20,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-github",
+      "name": "GitHub",
+      "icon": "github",
+      "group": "Design & Tools",
+      "order": 21,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-postman",
+      "name": "Postman",
+      "icon": "postman",
+      "group": "Design & Tools",
+      "order": 22,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-vercel",
+      "name": "Vercel",
+      "icon": "vercel",
+      "group": "Hosting & Deployment",
+      "order": 23,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-netlify",
+      "name": "Netlify",
+      "icon": "netlify",
+      "group": "Hosting & Deployment",
+      "order": 24,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-cloudinary",
+      "name": "Cloudinary",
+      "icon": "cloudinary",
+      "group": "Hosting & Deployment",
+      "order": 25,
+      "showOnSite": true
+    },
+    {
+      "id": "tech-cloudflare",
+      "name": "Cloudflare",
+      "icon": "cloudflare",
+      "group": "Hosting & Deployment",
+      "order": 26,
+      "showOnSite": true
+    }
+  ],
+  "clients": [
+    {
+      "id": "client-1",
+      "name": "GCT Bahawalpur",
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196734/Company%20Logo/gct_bwp_LOGO_omkrsw.png",
+      "website": "",
+      "industry": "Education",
+      "testimonial": null,
+      "showOnSite": true,
+      "order": 1
+    },
+    {
+      "id": "client-2",
+      "name": "GCT for Women Bahawalpur",
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196838/Company%20Logo/gct_woman_oswabi.png",
+      "website": "",
+      "industry": "Education",
+      "testimonial": null,
+      "showOnSite": true,
+      "order": 2
+    },
+    {
+      "id": "client-3",
+      "name": "Department of Information Security",
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196680/Company%20Logo/The_Department_of_Information_Security_fhbblu.png",
+      "website": "",
+      "industry": "Education",
+      "testimonial": null,
+      "showOnSite": true,
+      "order": 3
+    },
+    {
+      "id": "client-4",
+      "name": "Raham TV",
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196623/Company%20Logo/unnamed_zdfeih.png",
+      "website": "",
+      "industry": "Media",
+      "testimonial": null,
+      "showOnSite": true,
+      "order": 4
+    },
+    {
+      "id": "client-5",
+      "name": "IUB",
+      "logo": "",
+      "website": "",
+      "industry": "Education",
+      "testimonial": null,
+      "showOnSite": true,
+      "order": 5
+    },
+    {
+      "id": "client-6",
+      "name": "AndroidBull",
+      "logo": "",
+      "website": "",
+      "industry": "Technology",
+      "testimonial": null,
+      "showOnSite": true,
+      "order": 6
+    }
+  ],
+  "projects": [
+    {
+      "description": "IUB Portals brings the portals and resources that IUB students use every day into a single, easy-to-reach website.\n\nThe same hub is also available as an Android app, a Windows app and a Chrome extension, so students can open it wherever they are.",
+      "coverImage": null,
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196675/Company%20Logo/IUB_Portals_Logo_copy_rpgxkx.png",
+      "gallery": [],
+      "clientId": "",
+      "technologies": [
+        "Website",
+        "Vercel",
+        "Chrome Extension"
+      ],
+      "features": [
+        "Quick links to essential IUB student portals",
+        "Academic tools and university resources in one place",
+        "Mobile-friendly layout"
+      ],
+      "problem": "Students had to remember and search for many separate portal links and university resources.",
+      "solution": "A single portal with organised links that works on any phone or computer.",
+      "liveUrl": "https://iub-portals-all-in-one-website.vercel.app/",
+      "sourceUrl": "",
+      "extraLinks": [
+        {
+          "label": "Chrome extension",
+          "url": "https://chromewebstore.google.com/detail/iub-portals-all-in-one/jdnbbflemleecikpjliaijdgijmmnjfk"
+        }
+      ],
+      "completedAt": "",
+      "status": "completed",
+      "published": true,
+      "featured": true,
+      "id": "p-iub-portals",
+      "slug": "iub-portals-all-in-one",
+      "title": "IUB Portals — All in One",
+      "summary": "A web portal that gives IUB students one place to reach their university portals, academic tools and resources.",
+      "serviceIds": [
+        "svc-portals-lms",
+        "svc-web-applications",
+        "svc-ui-ux-design"
+      ],
+      "order": 1,
+      "createdAt": 1792195200000,
+      "updatedAt": 1792195200000
+    },
+    {
+      "description": "LMS Adeeb Tech Lab is the online campus for our students. Courses, learning materials and assignments live in one dedicated platform, so learners always know where to find their work.",
+      "coverImage": null,
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1780057113/Company%20Logo/LMS_Adeeb_Technology_Lab_Logo_ygaiko.png",
+      "gallery": [],
+      "clientId": "",
+      "technologies": [
+        "Web application"
+      ],
+      "features": [
+        "Course pages with learning materials",
+        "Assignments in one place",
+        "Student accounts and resources"
+      ],
+      "problem": "Students needed one dependable place for course material, assignments and academic resources.",
+      "solution": "One learning platform where every enrolled student signs in and finds everything for their course.",
+      "liveUrl": "https://adeebtechhub.online",
+      "sourceUrl": "",
+      "extraLinks": [],
+      "completedAt": "",
+      "status": "completed",
+      "published": true,
+      "featured": true,
+      "id": "p-lms",
+      "slug": "lms-adeeb-tech-lab",
+      "title": "LMS Adeeb Tech Lab",
+      "summary": "A learning management system where students access their courses, learning materials, assignments and resources.",
+      "serviceIds": [
+        "svc-portals-lms",
+        "svc-web-applications",
+        "svc-admin-dashboards"
+      ],
+      "order": 2,
+      "createdAt": 1792195140000,
+      "updatedAt": 1792195140000
+    },
+    {
+      "description": "Employers and institutes can check an Adeeb Technology Lab certificate in seconds instead of calling our office. The verification page confirms whether a student is enrolled and whether a certificate is genuine.",
+      "coverImage": null,
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1784407776/Company%20Logo/ATlab_Certificate_Verification_nocmza.png",
+      "gallery": [],
+      "clientId": "",
+      "technologies": [
+        "Web application"
+      ],
+      "features": [
+        "Verify certificates issued by Adeeb Technology Lab",
+        "Confirm student enrolment",
+        "Works on any phone or computer"
+      ],
+      "problem": "Checking whether a certificate was genuine took phone calls and messages.",
+      "solution": "A public verification page connected to our student records.",
+      "liveUrl": "https://adeebtechhub.online/verify",
+      "sourceUrl": "",
+      "extraLinks": [],
+      "completedAt": "",
+      "status": "completed",
+      "published": true,
+      "featured": true,
+      "id": "p-verify",
+      "slug": "student-certificate-verification",
+      "title": "Student Certificate Verification",
+      "summary": "A web page where anyone can confirm a student’s enrolment and verify certificates issued by Adeeb Technology Lab.",
+      "serviceIds": [
+        "svc-web-applications",
+        "svc-portals-lms"
+      ],
+      "order": 3,
+      "createdAt": 1792195080000,
+      "updatedAt": 1792195080000
+    },
+    {
+      "description": "The Computer Courses website presents our practical computer courses in a simple, browsable way, so learners can see what each course covers and get in touch to enrol.",
+      "coverImage": null,
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1784410478/Company%20Logo/The_Computer_Courses_b0qqwn.png",
+      "gallery": [],
+      "clientId": "",
+      "technologies": [
+        "Website",
+        "Vercel"
+      ],
+      "features": [
+        "Course catalogue",
+        "Mobile-friendly layout",
+        "Easy enquiry and enrolment"
+      ],
+      "problem": "",
+      "solution": "",
+      "liveUrl": "https://the-computer-courses-web.vercel.app/",
+      "sourceUrl": "",
+      "extraLinks": [],
+      "completedAt": "",
+      "status": "completed",
+      "published": true,
+      "featured": true,
+      "id": "p-computer-courses",
+      "slug": "the-computer-courses",
+      "title": "The Computer Courses",
+      "summary": "A course website that helps learners find practical computer courses and start building real-world digital skills.",
+      "serviceIds": [
+        "svc-business-websites",
+        "svc-ui-ux-design"
+      ],
+      "order": 4,
+      "createdAt": 1792195020000,
+      "updatedAt": 1792195020000
+    },
+    {
+      "description": "Adeeb Tech Store lists our electronics, computer accessories and IoT components online, so customers can browse products and order.",
+      "coverImage": null,
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1784676897/Company%20Logo/Adeeb_tech_Store_logo_iavzro.png",
+      "gallery": [],
+      "clientId": "",
+      "technologies": [
+        "Blogger"
+      ],
+      "features": [
+        "Product catalogue",
+        "Electronics, accessories and IoT components"
+      ],
+      "problem": "",
+      "solution": "",
+      "liveUrl": "https://adeeb-technology-lab.blogspot.com/",
+      "sourceUrl": "",
+      "extraLinks": [],
+      "completedAt": "",
+      "status": "completed",
+      "published": true,
+      "featured": true,
+      "id": "p-store",
+      "slug": "adeeb-tech-store",
+      "title": "Adeeb Tech Store",
+      "summary": "An online store for electronics, computer accessories, IoT components and useful technology products.",
+      "serviceIds": [
+        "svc-ecommerce-stores"
+      ],
+      "order": 5,
+      "createdAt": 1792194960000,
+      "updatedAt": 1792194960000
+    },
+    {
+      "description": "The main Adeeb Technology Lab website introduces the company and brings together our services, free downloads, course video library, apps and public profiles.",
+      "coverImage": null,
+      "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196590/Company%20Logo/512_exyyiy.png",
+      "gallery": [],
+      "clientId": "",
+      "technologies": [
+        "Website",
+        "Vercel"
+      ],
+      "features": [
+        "Services overview",
+        "Free downloads and course videos",
+        "Team and public profiles",
+        "Contact form"
+      ],
+      "problem": "",
+      "solution": "",
+      "liveUrl": "https://adeeb-technology-lab-website.vercel.app/",
+      "sourceUrl": "",
+      "extraLinks": [],
+      "completedAt": "",
+      "status": "completed",
+      "published": true,
+      "featured": true,
+      "id": "p-official",
+      "slug": "adeeb-technology-lab-website",
+      "title": "Adeeb Technology Lab Website",
+      "summary": "Our company website with services, free resources, course videos, apps and team.",
+      "serviceIds": [
+        "svc-business-websites",
+        "svc-ui-ux-design"
+      ],
+      "order": 6,
+      "createdAt": 1792194900000,
+      "updatedAt": 1792194900000
+    }
+  ]
+}
