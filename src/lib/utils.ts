@@ -89,6 +89,7 @@ export function img(url: string | undefined | null, width = 1200) {
 export function shareImage(cover?: string, logo?: string) {
   const marker = '/image/upload/'
   const transform = (url: string, t: string) => {
+    if (/^\/[^/]/.test(url)) return `${SITE_URL}${url}`
     if (!url.includes('res.cloudinary.com') || !url.includes(marker)) return url.startsWith('http') ? url : undefined
     const [head, tail] = url.split(marker)
     return /^v\d+\//.test(tail) ? `${head}${marker}${t}/${tail}` : url
@@ -126,6 +127,36 @@ export async function copyText(text: string) {
       return false
     }
   }
+}
+
+/**
+ * Up to two letters for a logo placeholder. Splits CamelCase names ("AndroidBull" → "AB")
+ * and keeps short acronyms whole ("IUB" → "IUB").
+ */
+export function initials(name: string) {
+  const words = name
+    .replace(/([a-z])([A-Z])/g, '$1 $2')
+    .split(/\s+/)
+    .filter((w) => /[A-Za-z0-9]/.test(w[0] ?? ''))
+  if (words.length === 1 && /^[A-Z0-9]{2,4}$/.test(words[0]!)) return words[0]!
+  return words
+    .slice(0, 2)
+    .map((w) => w[0]!.toUpperCase())
+    .join('')
+}
+
+/** Splits an address at its commas so lines only break between parts ("St No. 2" never splits). */
+export function addressParts(address: string) {
+  return address
+    .split(',')
+    .map((p) => p.trim())
+    .filter(Boolean)
+}
+
+/** True when two phone numbers are the same, ignoring spaces and the +92 / 0 prefix. */
+export function samePhone(a: string, b: string) {
+  const n = (v: string) => v.replace(/\D/g, '').replace(/^(92|0)/, '')
+  return !!a && !!b && n(a) === n(b)
 }
 
 export function paragraphs(text: string) {

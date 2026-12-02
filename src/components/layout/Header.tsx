@@ -1,17 +1,19 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from 'react-router'
+import { Link, useLocation, useNavigate } from 'react-router'
 import { Menu, Search, X } from 'lucide-react'
 import { cn } from '../../lib/utils'
+import type { ScrollState } from '../ScrollManager'
 import { ThemeToggle } from '../ThemeToggle'
 import { Logo } from './Logo'
 
+/** Section links point at /#section, so the address bar shows the section (and it can be shared). */
 const NAV: Array<{ label: string; to: string; section?: string }> = [
-  { label: 'Services', to: '/', section: 'services' },
+  { label: 'Services', to: '/#services', section: 'services' },
   { label: 'Work', to: '/work' },
-  { label: 'Technologies', to: '/', section: 'tech' },
-  { label: 'Process', to: '/', section: 'process' },
-  { label: 'About', to: '/', section: 'about' },
-  { label: 'Contact', to: '/', section: 'contact' },
+  { label: 'Technologies', to: '/#tech', section: 'tech' },
+  { label: 'Process', to: '/#process', section: 'process' },
+  { label: 'About', to: '/#about', section: 'about' },
+  { label: 'Contact', to: '/#contact', section: 'contact' },
 ]
 
 export function Header() {
@@ -22,11 +24,17 @@ export function Header() {
   const [scrolled, setScrolled] = useState(false)
   const location = useLocation()
   const navigate = useNavigate()
+  const onHome = location.pathname === '/'
+  // The section shown in the URL. "Work" also covers the home page's work section.
+  const current = onHome ? location.hash.slice(1) : ''
+  const isActive = (item: (typeof NAV)[number]) => (item.section ? current === item.section : location.pathname.startsWith('/work') || current === 'work')
 
   useEffect(() => {
+    // Hash updates that only follow the visitor's scrolling should not close an open menu.
+    if ((location.state as ScrollState)?.spy) return
     setOpen(false)
     setSearchOpen(false)
-  }, [location.pathname, location.key])
+  }, [location.pathname, location.key, location.state])
 
   useEffect(() => {
     if (searchOpen) searchInput.current?.focus()
@@ -85,24 +93,18 @@ export function Header() {
       <div className="container-x flex h-16 items-center justify-between gap-4 md:h-[4.5rem]">
         <Logo />
         <nav aria-label="Main" className="hidden items-center gap-0.5 lg:flex">
-          {NAV.map((item) =>
-            item.section ? (
-              <Link key={item.label} to={item.to} state={{ scrollTo: item.section }} className={linkClass(false)}>
-                {item.label}
-              </Link>
-            ) : (
-              <NavLink key={item.label} to={item.to} className={({ isActive }) => linkClass(isActive)}>
-                {item.label}
-              </NavLink>
-            ),
-          )}
+          {NAV.map((item) => (
+            <Link key={item.label} to={item.to} className={linkClass(isActive(item))} aria-current={isActive(item) ? (item.section ? 'location' : 'page') : undefined}>
+              {item.label}
+            </Link>
+          ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
           <ThemeToggle />
           <button type="button" className="btn btn-ghost btn-icon border border-line" onClick={() => { setOpen(false); setSearchOpen((value) => !value) }} aria-label="Search the site" aria-expanded={searchOpen} aria-controls="site-search" aria-keyshortcuts="Control+K Meta+K" title="Search (Ctrl/⌘ K)">
             <Search className="size-5" aria-hidden="true" />
           </button>
-          <Link to="/" state={{ scrollTo: 'contact' }} className="btn btn-primary btn-sm hidden sm:inline-flex">
+          <Link to="/#contact" className="btn btn-primary btn-sm hidden sm:inline-flex">
             Start a project
           </Link>
           <button
@@ -138,13 +140,13 @@ export function Header() {
           <ul className="container-x grid py-3 sm:grid-cols-2 sm:gap-x-6">
             {NAV.map((item) => (
               <li key={item.label}>
-                <Link to={item.to} state={item.section ? { scrollTo: item.section } : undefined} className="flex min-h-12 items-center rounded-lg px-2 text-base font-semibold text-ink hover:text-accent-text">
+                <Link to={item.to} className={cn('flex min-h-12 items-center rounded-lg px-2 text-base font-semibold hover:text-accent-text', isActive(item) ? 'text-accent-text' : 'text-ink')}>
                   {item.label}
                 </Link>
               </li>
             ))}
             <li className="pt-2 sm:hidden">
-              <Link to="/" state={{ scrollTo: 'contact' }} className="btn btn-primary w-full">
+              <Link to="/#contact" className="btn btn-primary w-full">
                 Start a project
               </Link>
             </li>

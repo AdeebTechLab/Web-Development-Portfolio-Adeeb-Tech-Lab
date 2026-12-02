@@ -26,8 +26,9 @@ export function ScrollControls() {
         <div className="h-full bg-accent transition-[width] duration-100 motion-reduce:transition-none" style={{ width: `${progress}%` }} />
       </div>
       {showTop && (
-        <button type="button" className="btn btn-icon fixed bottom-6 left-4 z-40 rounded-full border border-line bg-surface text-ink shadow-[var(--shadow)] transition hover:-translate-y-1 hover:border-accent hover:text-accent-text sm:left-6" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" title="Back to top">
-          <ArrowUp className="size-5" aria-hidden="true" />
+        // Stacked above the WhatsApp button, in the right-hand page margin, so it never covers content.
+        <button type="button" className="fixed bottom-[4.25rem] right-4 z-40 grid size-10 place-items-center rounded-full border border-line bg-surface text-ink shadow-[var(--shadow)] transition hover:-translate-y-0.5 hover:border-accent hover:text-accent-text sm:bottom-[4.75rem] sm:right-5" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} aria-label="Back to top" title="Back to top">
+          <ArrowUp className="size-[18px]" aria-hidden="true" />
         </button>
       )}
     </>

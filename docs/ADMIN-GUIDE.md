@@ -21,9 +21,10 @@ Changes save automatically **in the browser you're using**. Visitors see them on
 4. Select **Publish**, or **Save draft** to finish later. **Save and preview** opens the page as visitors will see it.
 
 Tips:
-- A wide screenshot (about 16:10) makes the best cover.
-- Technologies that match your technology stack show their logo.
+- A wide screenshot (about 16:10) makes the best cover. Screenshots can also be saved in `public/projects/` and entered as a site path, such as `/projects/my-site.webp`.
+- Technologies that match your technology stack show their logo. List real technologies (React, PHP, WordPress…), not the kind of project ("Website") or where it is published ("Chrome Extension"). Put app store and extension pages under **Other links**.
 - **Featured** projects appear first and on the homepage.
+- Turn on **In-house project** for our own websites and products, so visitors don't mistake them for client work. They get an "In-house" badge.
 
 ## Manage projects
 

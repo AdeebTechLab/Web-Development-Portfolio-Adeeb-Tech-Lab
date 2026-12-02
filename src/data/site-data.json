@@ -1,7 +1,7 @@
 {
   "app": "adeebtechlab-web",
   "version": 1,
-  "updatedAt": 1792195200000,
+  "updatedAt": 1796219399957,
   "settings": {
     "companyName": "Adeeb Technology Lab",
     "tagline": "Web Development / Software House",
@@ -29,7 +29,7 @@
       {
         "city": "Islamabad",
         "address": "Lane F, Ghora Sardar Road, Mehrban Town Block C, Islamabad",
-        "phone": "0309 2333121"
+        "phone": "051 613 2233"
       }
     ],
     "socials": [
@@ -73,7 +73,7 @@
       "name": "Salman Adeeb",
       "role": "CEO & Founder",
       "photo": "https://adeeb-technology-lab-website.vercel.app/assets/salmanadeeb.jpeg",
-      "bio": "I am the CEO of Adeeb Technology Lab. I'm a developer, graphic designer, video editor and cybersecurity expert, and I have been working in technology for almost eight years.\n\nI have worked with organisations including IUB, AndroidBull, Raham TV and GCT Bahawalpur. Today our team builds websites and web applications for businesses, schools and startups, from the first idea to launch and beyond.",
+      "bio": "I am the CEO of Adeeb Technology Lab. I'm a developer, graphic designer, video editor and cybersecurity expert, and I have been working in technology since I founded the company in 2016.\n\nI have worked with organisations including IUB, AndroidBull, Raham TV and GCT Bahawalpur. Today our team builds websites and web applications for businesses, schools and startups, from the first idea to launch and beyond.",
       "highlights": [
         "Founded Adeeb Technology Lab in 2016",
         "Developer, designer and cybersecurity expert",
@@ -461,7 +461,7 @@
     {
       "id": "client-5",
       "name": "IUB",
-      "logo": "",
+      "logo": "/clients/iub.png",
       "website": "",
       "industry": "Education",
       "testimonial": null,
@@ -481,26 +481,50 @@
   ],
   "projects": [
     {
-      "description": "IUB Portals brings the portals and resources that IUB students use every day into a single, easy-to-reach website.\n\nThe same hub is also available as an Android app, a Windows app and a Chrome extension, so students can open it wherever they are.",
-      "coverImage": null,
+      "description": "IUB Portals brings the portals and resources that IUB students use every day, including the e-portal, MyIUB, LMS, timetables, fee challans, admissions and entry tests, into a single, easy-to-reach website.\n\nThe same hub is also available as an Android app on Google Play, a Windows app on the Microsoft Store and a Chrome extension, so students can open it wherever they are.",
+      "coverImage": {
+        "url": "/projects/iub-portals.webp",
+        "alt": "IUB Portals home page on a desktop screen"
+      },
       "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196675/Company%20Logo/IUB_Portals_Logo_copy_rpgxkx.png",
-      "gallery": [],
+      "gallery": [
+        {
+          "url": "/projects/iub-portals-mobile.webp",
+          "alt": "IUB Portals on a phone"
+        },
+        {
+          "url": "/projects/iub-portals-features.webp",
+          "alt": "IUB Portals features section"
+        }
+      ],
       "clientId": "",
       "technologies": [
-        "Website",
-        "Vercel",
-        "Chrome Extension"
+        "HTML5",
+        "CSS",
+        "JavaScript",
+        "Vercel"
       ],
       "features": [
-        "Quick links to essential IUB student portals",
-        "Academic tools and university resources in one place",
-        "Mobile-friendly layout"
+        "One-click access to the IUB e-portal, MyIUB, LMS and timetables",
+        "Quick links for fee challans, admissions, entry tests and forms",
+        "Android app on Google Play and Windows app on the Microsoft Store",
+        "Chrome extension, browser theme and new-tab dashboard",
+        "Mobile-friendly layout with a light and dark mode",
+        "WhatsApp contact for student support"
       ],
       "problem": "Students had to remember and search for many separate portal links and university resources.",
       "solution": "A single portal with organised links that works on any phone or computer.",
       "liveUrl": "https://iub-portals-all-in-one-website.vercel.app/",
       "sourceUrl": "",
       "extraLinks": [
+        {
+          "label": "Android app (Google Play)",
+          "url": "https://play.google.com/store/apps/details?id=com.AdeebTechLab.IUBportals"
+        },
+        {
+          "label": "Windows app (Microsoft Store)",
+          "url": "https://apps.microsoft.com/detail/9pl653tpwdch"
+        },
         {
           "label": "Chrome extension",
           "url": "https://chromewebstore.google.com/detail/iub-portals-all-in-one/jdnbbflemleecikpjliaijdgijmmnjfk"
@@ -521,21 +545,39 @@
       ],
       "order": 1,
       "createdAt": 1792195200000,
-      "updatedAt": 1792195200000
+      "updatedAt": 1796219399957,
+      "inHouse": false
     },
     {
-      "description": "LMS Adeeb Tech Lab is the online campus for our students. Courses, learning materials and assignments live in one dedicated platform, so learners always know where to find their work.",
-      "coverImage": null,
+      "description": "LMS Adeeb Tech Lab is the online campus for our students. Courses, learning materials, assignments, tests and attendance live in one platform, so learners always know where to find their work.\n\nTeachers, interns and admins each have their own dashboard to manage classes, fees, certificates and announcements, with real-time chat and discussion rooms.",
+      "coverImage": {
+        "url": "/projects/lms-adeeb-tech-lab.webp",
+        "alt": "LMS Adeeb Tech Lab sign-in page on a desktop screen"
+      },
       "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1780057113/Company%20Logo/LMS_Adeeb_Technology_Lab_Logo_ygaiko.png",
-      "gallery": [],
+      "gallery": [
+        {
+          "url": "/projects/lms-adeeb-tech-lab-mobile.webp",
+          "alt": "LMS Adeeb Tech Lab on a phone"
+        }
+      ],
       "clientId": "",
       "technologies": [
-        "Web application"
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB",
+        "Tailwind CSS",
+        "Socket.io",
+        "Redux"
       ],
       "features": [
-        "Course pages with learning materials",
-        "Assignments in one place",
-        "Student accounts and resources"
+        "Separate dashboards for students, teachers, interns and admins",
+        "Courses, assignments, tests and marks in one place",
+        "Attendance and fee records for every student",
+        "Discussion rooms, chat and live online classes",
+        "Certificates issued online and verifiable by roll number",
+        "Sign in with email or Google"
       ],
       "problem": "Students needed one dependable place for course material, assignments and academic resources.",
       "solution": "One learning platform where every enrolled student signs in and finds everything for their course.",
@@ -557,20 +599,33 @@
       ],
       "order": 2,
       "createdAt": 1792195140000,
-      "updatedAt": 1792195140000
+      "updatedAt": 1796219399957,
+      "inHouse": false
     },
     {
       "description": "Employers and institutes can check an Adeeb Technology Lab certificate in seconds instead of calling our office. The verification page confirms whether a student is enrolled and whether a certificate is genuine.",
-      "coverImage": null,
+      "coverImage": {
+        "url": "/projects/certificate-verification.webp",
+        "alt": "Student certificate verification page on a desktop screen"
+      },
       "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1784407776/Company%20Logo/ATlab_Certificate_Verification_nocmza.png",
-      "gallery": [],
+      "gallery": [
+        {
+          "url": "/projects/certificate-verification-mobile.webp",
+          "alt": "Certificate verification on a phone"
+        }
+      ],
       "clientId": "",
       "technologies": [
-        "Web application"
+        "React",
+        "Node.js",
+        "Express",
+        "MongoDB"
       ],
       "features": [
-        "Verify certificates issued by Adeeb Technology Lab",
-        "Confirm student enrolment",
+        "Look up any student by roll number",
+        "Confirms enrolment and certificate status instantly",
+        "Connected to live student records in our LMS",
         "Works on any phone or computer"
       ],
       "problem": "Checking whether a certificate was genuine took phone calls and messages.",
@@ -592,22 +647,36 @@
       ],
       "order": 3,
       "createdAt": 1792195080000,
-      "updatedAt": 1792195080000
+      "updatedAt": 1796219399957,
+      "inHouse": false
     },
     {
       "description": "The Computer Courses website presents our practical computer courses in a simple, browsable way, so learners can see what each course covers and get in touch to enrol.",
-      "coverImage": null,
+      "coverImage": {
+        "url": "/projects/the-computer-courses.webp",
+        "alt": "The Computer Courses home page on a desktop screen"
+      },
       "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1784410478/Company%20Logo/The_Computer_Courses_b0qqwn.png",
-      "gallery": [],
+      "gallery": [
+        {
+          "url": "/projects/the-computer-courses-mobile.webp",
+          "alt": "The Computer Courses on a phone"
+        }
+      ],
       "clientId": "",
       "technologies": [
-        "Website",
+        "HTML5",
+        "CSS",
+        "JavaScript",
         "Vercel"
       ],
       "features": [
-        "Course catalogue",
-        "Mobile-friendly layout",
-        "Easy enquiry and enrolment"
+        "Catalogue of practical computer courses",
+        "Campus pages for Bahawalpur and Islamabad",
+        "Course tracks from web development to video editing and IoT",
+        "Links to the course bookshelf and student LMS",
+        "Light and dark mode",
+        "Mobile-friendly layout"
       ],
       "problem": "",
       "solution": "",
@@ -628,10 +697,11 @@
       ],
       "order": 4,
       "createdAt": 1792195020000,
-      "updatedAt": 1792195020000
+      "updatedAt": 1796219399957,
+      "inHouse": false
     },
     {
-      "description": "Adeeb Tech Store lists our electronics, computer accessories and IoT components online, so customers can browse products and order.",
+      "description": "Adeeb Tech Store is a Blogger site built on a customised premium theme. Posts are organised into apps, software, extensions and games, with featured posts, category menus and search, so visitors can quickly find what they need.",
       "coverImage": null,
       "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1784676897/Company%20Logo/Adeeb_tech_Store_logo_iavzro.png",
       "gallery": [],
@@ -640,8 +710,10 @@
         "Blogger"
       ],
       "features": [
-        "Product catalogue",
-        "Electronics, accessories and IoT components"
+        "Posts organised into apps, software, extensions and games",
+        "Featured posts slider and category menus",
+        "Site search and a light and dark mode",
+        "Social links and a WhatsApp channel"
       ],
       "problem": "",
       "solution": "",
@@ -655,22 +727,33 @@
       "id": "p-store",
       "slug": "adeeb-tech-store",
       "title": "Adeeb Tech Store",
-      "summary": "An online store for electronics, computer accessories, IoT components and useful technology products.",
+      "summary": "A Blogger site where visitors browse and download apps, software, browser extensions and tutorial videos, organised by category.",
       "serviceIds": [
-        "svc-ecommerce-stores"
+        "svc-business-websites"
       ],
       "order": 5,
       "createdAt": 1792194960000,
-      "updatedAt": 1792194960000
+      "updatedAt": 1796219399957,
+      "inHouse": false
     },
     {
       "description": "The main Adeeb Technology Lab website introduces the company and brings together our services, free downloads, course video library, apps and public profiles.",
-      "coverImage": null,
+      "coverImage": {
+        "url": "/projects/adeeb-technology-lab-website.webp",
+        "alt": "Adeeb Technology Lab website home page on a desktop screen"
+      },
       "logo": "https://res.cloudinary.com/adeeb-tech-lab/image/upload/v1757196590/Company%20Logo/512_exyyiy.png",
-      "gallery": [],
+      "gallery": [
+        {
+          "url": "/projects/adeeb-technology-lab-website-mobile.webp",
+          "alt": "Adeeb Technology Lab website on a phone"
+        }
+      ],
       "clientId": "",
       "technologies": [
-        "Website",
+        "HTML5",
+        "CSS",
+        "JavaScript",
         "Vercel"
       ],
       "features": [
@@ -691,14 +774,15 @@
       "id": "p-official",
       "slug": "adeeb-technology-lab-website",
       "title": "Adeeb Technology Lab Website",
-      "summary": "Our company website with services, free resources, course videos, apps and team.",
+      "summary": "Our own company website, with our services, free resources, course videos, apps and team.",
       "serviceIds": [
         "svc-business-websites",
         "svc-ui-ux-design"
       ],
       "order": 6,
       "createdAt": 1792194900000,
-      "updatedAt": 1792194900000
+      "updatedAt": 1796219399957,
+      "inHouse": true
     }
   ]
 }

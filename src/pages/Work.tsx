@@ -34,7 +34,12 @@ export default function Work() {
     setParams(next, { replace: true, preventScrollReset: true })
   }
 
-  const usedCategories = useMemo(() => categories.filter((category) => projects.some((p) => p.categoryIds.includes(category.id))), [categories, projects])
+  // Every category gets a filter (with its count), so no service is missing from the list.
+  // Categories with projects come first.
+  const usedCategories = useMemo(() => {
+    const has = (id: string) => projects.some((p) => p.categoryIds.includes(id))
+    return [...categories.filter((c) => has(c.id)), ...categories.filter((c) => !has(c.id))]
+  }, [categories, projects])
   const usedStatuses = useMemo(() => (Object.keys(STATUS_LABELS) as ProjectStatus[]).filter((s) => projects.some((p) => p.status === s)), [projects])
 
   const results = useMemo(() => {
@@ -49,6 +54,7 @@ export default function Work() {
         p.summary,
         p.description,
         clientById.get(p.clientId)?.name ?? '',
+        p.inHouse ? 'in-house own project' : '',
         p.technologies.join(' '),
         p.features.join(' '),
         p.categoryIds.map((id) => categoryById.get(id)?.name ?? '').join(' '),
@@ -102,7 +108,11 @@ export default function Work() {
                   onClick={() => update('category', category.slug)}
                   className={cn(
                     'flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors',
-                    on ? 'border-accent bg-accent text-on-accent' : 'border-line text-ink-muted hover:border-line-strong hover:text-ink',
+                    on
+                      ? 'border-accent bg-accent text-on-accent'
+                      : count
+                        ? 'border-line text-ink-muted hover:border-line-strong hover:text-ink'
+                        : 'border-dashed border-line text-ink-faint hover:border-line-strong hover:text-ink-muted',
                   )}
                 >
                   {category.name}
@@ -129,7 +139,7 @@ export default function Work() {
       <section className="container-x">
         {results.length === 0 ? (
           <div className="card flex flex-col items-center gap-4 px-6 py-14 text-center">
-            <p className="text-lg font-bold text-ink">{projects.length === 0 ? 'New projects are being added.' : 'No projects match these filters yet.'}</p>
+            <p className="text-lg font-bold text-ink">{projects.length === 0 ? 'New projects are being added.' : activeName && !q && !status ? `No public ${activeName} case study yet` : 'No projects match these filters yet.'}</p>
             <p className="max-w-md text-sm text-ink-muted">
               {activeName ? `Need ${activeName.toLowerCase()}? ` : ''}Message us on WhatsApp and we’ll share examples that match what you need.
             </p>
@@ -153,7 +163,7 @@ export default function Work() {
         )}
       </section>
 
-      <div className="mt-20">
+      <div className="mt-16">
         <CallToAction title="Want a website like these?" />
       </div>
     </>

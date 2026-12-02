@@ -64,6 +64,7 @@ function ProjectView({ project }: { project: Project }) {
   type Fact = { label: string; value: ReactNode }
   const factList: Array<Fact | null> = [
     client ? { label: 'Client', value: safeUrl(client.website) ? <a href={safeUrl(client.website)} target="_blank" rel="noopener noreferrer" className="hover:text-accent-text">{client.name}</a> : client.name } : null,
+    !client && project.inHouse ? { label: 'Client', value: `In-house (${settings.companyName})` } : null,
     category ? { label: 'Category', value: <Link to={`/work?category=${category.slug}`} className="hover:text-accent-text">{category.name}</Link> } : null,
     { label: 'Status', value: STATUS_LABELS[project.status] },
     project.completedAt ? { label: project.status === 'ongoing' ? 'Started' : 'Completed', value: formatMonth(project.completedAt) } : null,
@@ -108,7 +109,12 @@ function ProjectView({ project }: { project: Project }) {
           </nav>
           <div className="mt-5 grid gap-8 lg:grid-cols-[1.35fr_1fr] lg:items-end">
             <div>
-              {project.status !== 'completed' && <span className="chip chip-accent mb-4">{STATUS_LABELS[project.status]}</span>}
+              {(project.status !== 'completed' || project.inHouse) && (
+                <div className="mb-4 flex flex-wrap gap-2">
+                  {project.inHouse && <span className="chip">In-house project</span>}
+                  {project.status !== 'completed' && <span className="chip chip-accent">{STATUS_LABELS[project.status]}</span>}
+                </div>
+              )}
               <h1 className="text-[2rem] font-extrabold leading-tight text-ink sm:text-5xl">{project.title}</h1>
               {project.summary && <p className="mt-4 max-w-2xl text-lg text-ink-muted">{project.summary}</p>}
             </div>
@@ -135,7 +141,8 @@ function ProjectView({ project }: { project: Project }) {
             disabled={!images.length}
             aria-label={images.length ? 'Open image viewer' : undefined}
           >
-            <div className={cn('w-full', project.coverImage ? 'aspect-[16/9] max-h-[620px]' : 'aspect-[16/9] sm:aspect-[3/1]')}>
+            {/* A real screenshot gets room to be seen; a logo-only panel stays a slim banner */}
+            <div className={cn('w-full', project.coverImage ? 'aspect-[16/10] max-h-[640px]' : 'aspect-[5/2] max-h-64 sm:aspect-[4/1]')}>
               <ProjectVisual project={project} width={1600} priority />
             </div>
           </button>
@@ -188,9 +195,10 @@ function ProjectView({ project }: { project: Project }) {
             {project.features.length > 0 && (
               <section>
                 <h2 className="text-2xl font-extrabold text-ink">Key features</h2>
+                {/* With an odd number of features, the last one spans both columns so the grid stays even */}
                 <ul className="mt-5 grid gap-3 sm:grid-cols-2">
-                  {project.features.map((f) => (
-                    <li key={f} className="flex gap-3 rounded-xl border border-line p-4 text-ink">
+                  {project.features.map((f, i) => (
+                    <li key={f} className={cn('flex gap-3 rounded-xl border border-line p-4 text-ink', i === project.features.length - 1 && project.features.length % 2 === 1 && 'sm:col-span-2')}>
                       <Check className="mt-0.5 size-5 shrink-0 text-accent-text" aria-hidden="true" />
                       <span>{f}</span>
                     </li>
@@ -291,7 +299,7 @@ function ProjectView({ project }: { project: Project }) {
       </article>
 
       {related.length > 0 && (
-        <section className="container-x mt-20" aria-labelledby="related-heading">
+        <section className="container-x mt-16" aria-labelledby="related-heading">
           <div className="flex items-end justify-between gap-4">
             <h2 id="related-heading" className="text-2xl font-extrabold text-ink sm:text-3xl">
               Related projects
@@ -308,7 +316,7 @@ function ProjectView({ project }: { project: Project }) {
         </section>
       )}
 
-      <div className="mt-20">
+      <div className="mt-16">
         <CallToAction title="Want a website like this?" message={inquiry} />
       </div>
 

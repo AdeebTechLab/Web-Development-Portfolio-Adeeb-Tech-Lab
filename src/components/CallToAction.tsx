@@ -18,7 +18,7 @@ export function CallToAction({ message, title = 'Have a website in mind?' }: { m
               <BrandIcon name="whatsapp" className="size-[18px]" />
               Chat on WhatsApp
             </a>
-            <Link to="/" state={{ scrollTo: 'contact' }} className="btn btn-outline">
+            <Link to="/#contact" className="btn btn-outline">
               Send a message
             </Link>
           </div>

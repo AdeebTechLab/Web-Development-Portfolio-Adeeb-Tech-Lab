@@ -37,6 +37,7 @@ const EMPTY: Draft = {
   status: 'completed',
   published: false,
   featured: false,
+  inHouse: false,
 }
 
 function toDraft(p: Project): Draft {
@@ -478,6 +479,7 @@ function Editor({ project }: { project: Project | null }) {
               )}
             </div>
             <Switch checked={form.featured} onChange={(v) => set('featured', v)} label="Featured" description="Shown first and on the homepage." />
+            <Switch checked={form.inHouse} onChange={(v) => set('inHouse', v)} label="In-house project" description="Our own website or product, not client work. Shows an “In-house” badge." />
             {project?.published && <p className="break-all text-xs text-ink-faint">Page: {projectUrl(form.slug || project.slug)}</p>}
             <div className="hidden flex-col gap-2 xl:flex">{actionButtons}</div>
           </Panel>

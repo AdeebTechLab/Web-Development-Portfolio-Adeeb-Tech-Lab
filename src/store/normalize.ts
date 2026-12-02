@@ -112,6 +112,7 @@ export function normalizeProject(v: unknown, i = 0): Project {
     status,
     published: bool(o.published, false),
     featured: bool(o.featured, false),
+    inHouse: bool(o.inHouse, false),
     order: num(o.order, i + 1),
     createdAt: num(o.createdAt),
     updatedAt: num(o.updatedAt),

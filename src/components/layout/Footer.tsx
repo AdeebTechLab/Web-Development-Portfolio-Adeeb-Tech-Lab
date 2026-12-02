@@ -2,7 +2,7 @@ import { Link } from 'react-router'
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { useContent } from '../../hooks/useContent'
 import { useWhatsApp } from '../../hooks/useWhatsApp'
-import { safeUrl } from '../../lib/utils'
+import { safeUrl, samePhone } from '../../lib/utils'
 import { BrandIcon } from '../icons/BrandIcon'
 import { Logo } from './Logo'
 
@@ -11,6 +11,7 @@ const EXPLORE = [
   { label: 'Technologies', section: 'tech' },
   { label: 'Process', section: 'process' },
   { label: 'About', section: 'about' },
+  { label: 'FAQ', section: 'faq' },
   { label: 'Contact', section: 'contact' },
 ]
 
@@ -22,7 +23,7 @@ export function Footer() {
 
   return (
     <footer className="site-footer mt-12 border-t border-line bg-page-deep/60">
-      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_0.8fr_1fr_1.3fr]">
+      <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.25fr_0.65fr_1.55fr_1.25fr] lg:gap-8">
         <div className="space-y-4">
           <Logo />
           <p className="max-w-sm text-sm text-ink-muted">
@@ -62,7 +63,7 @@ export function Footer() {
             </li>
             {EXPLORE.map((e) => (
               <li key={e.label}>
-                <Link to="/" state={{ scrollTo: e.section }} className="text-ink-muted hover:text-accent-text">
+                <Link to={`/#${e.section}`} className="text-ink-muted hover:text-accent-text">
                   {e.label}
                 </Link>
               </li>
@@ -72,8 +73,9 @@ export function Footer() {
 
         <div>
           <h2 className="text-sm font-bold text-ink">Web services</h2>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            {services.slice(0, 7).map((s) => (
+          {/* Every service from the Services section, in two columns on wide screens */}
+          <ul className="mt-4 grid gap-x-6 gap-y-2.5 text-sm lg:grid-cols-2">
+            {services.map((s) => (
               <li key={s.id}>
                 <Link to={`/work?service=${s.slug}`} className="text-ink-muted hover:text-accent-text">
                   {s.name}
@@ -105,19 +107,23 @@ export function Footer() {
                 <MapPin className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
                 <span>
                   <span className="font-semibold text-ink">{o.city}</span>
-                  {o.phone && (
+                  {/* A number that is also the WhatsApp number is labelled, not silently repeated */}
+                  {o.phone && !samePhone(o.phone, settings.whatsappNumber) && (
                     <a href={`tel:${o.phone.replace(/[^\d+]/g, '')}`} className="ml-1 hover:text-accent-text">
                       <Phone className="mb-0.5 mr-1 inline size-3.5" aria-hidden="true" />
                       {o.phone}
                     </a>
                   )}
+                  {o.phone && samePhone(o.phone, settings.whatsappNumber) && <span className="ml-1">(phone: same as WhatsApp)</span>}
                 </span>
               </li>
             ))}
             {settings.hours && (
               <li className="flex items-start gap-3">
                 <Clock className="mt-0.5 size-4 shrink-0 text-accent-text" aria-hidden="true" />
-                {settings.hours}
+                <span>
+                  <span className="font-semibold text-ink">Office hours</span> {settings.hours}
+                </span>
               </li>
             )}
           </ul>

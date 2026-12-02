@@ -11,8 +11,8 @@ const FAQS = [
     answer: 'A short description of your business, the people you want to reach, and examples of sites you like are a helpful start. If you already have text, images, a logo or brand colours, those are useful too.',
   },
   {
-    question: 'Can the portfolio content be updated later?',
-    answer: 'Yes. The admin panel lets you edit projects, services, clients and site content in your browser. Changes become public after you download the publish file and redeploy the site.',
+    question: 'Can I update my website myself after launch?',
+    answer: 'Yes. We can add a simple admin panel so you can change your text, images, products or projects yourself, without touching any code. If you would rather not, we can make the updates for you with a maintenance plan.',
   },
   {
     question: 'How do we get started?',
@@ -22,7 +22,7 @@ const FAQS = [
 
 export function FaqSection() {
   return (
-    <section id="faq" className="scroll-mt-20 py-16 md:py-20">
+    <section id="faq" className="section-y scroll-mt-20">
       <div className="container-x">
         <SectionHeading title="Frequently asked questions" text="A few helpful details before we get started." />
         <div className="mt-8 divide-y divide-line border-y border-line">
@@ -32,7 +32,7 @@ export function FaqSection() {
                 {question}
                 <ChevronDown className="size-5 shrink-0 text-ink-faint transition-transform group-open:rotate-180" aria-hidden="true" />
               </summary>
-              <p className="max-w-3xl pb-5 pr-8 text-sm leading-7 text-ink-muted">{answer}</p>
+              <p className="max-w-3xl pb-5 pr-8 text-[0.95rem] leading-7 text-ink-muted">{answer}</p>
             </details>
           ))}
         </div>

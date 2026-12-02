@@ -5,6 +5,8 @@ import {
   siPostgresql, siPostman, siPrisma, siPython, siReact, siRedux, siSass, siShopify, siStripe, siSupabase, siSvelte,
   siTailwindcss, siThreedotjs, siTypescript, siVercel, siVite, siVuedotjs, siWebflow, siWix, siWoocommerce, siWordpress,
 } from 'simple-icons'
+import { useLayoutEffect, useRef, useState, type CSSProperties } from 'react'
+import { Database, ShoppingCart, type LucideIcon } from 'lucide-react'
 import { cn } from '../lib/utils'
 
 type SI = { path: string; hex: string; title: string }
@@ -34,8 +36,71 @@ function readable(hex: string) {
   return lum > 0.1 ? `#${hex}` : 'currentColor'
 }
 
-export function TechIcon({ icon, name, className = 'size-6', color = false }: { icon: string; name: string; className?: string; color?: boolean }) {
-  const si = TECH_ICONS[icon]
+/**
+ * Some official logos are full wordmarks (the word "MySQL" under a thin outline dolphin,
+ * "WOO COMMERCE"), which turn into an unreadable smudge at icon size. These use a clear,
+ * bold symbol in the brand colour instead; the technology's name is always shown beside it.
+ */
+const SYMBOL_ICONS: Record<string, { Icon: LucideIcon; hex: string }> = {
+  mysql: { Icon: Database, hex: '4479A1' },
+  woocommerce: { Icon: ShoppingCart, hex: '96588A' },
+}
+
+/** Cropped view boxes, measured once per icon (see `fit`). */
+const fittedBoxes = new Map<string, { box: string; ratio: number }>()
+
+/**
+ * A technology logo.
+ * - `color` draws it in the brand colour.
+ * - `hoverBrand` switches to the brand colour when a parent with the `group` class is hovered.
+ * - `fit` crops the drawing to the logo's own shape, so every logo fills the same height instead
+ *   of some shrinking inside a 24×24 box. Give it a height (e.g. `h-5`); the width follows the logo.
+ */
+export function TechIcon({
+  icon,
+  name,
+  className = 'size-6',
+  color = false,
+  fit = false,
+  hoverBrand = false,
+}: {
+  icon: string
+  name: string
+  className?: string
+  color?: boolean
+  fit?: boolean
+  hoverBrand?: boolean
+}) {
+  const symbol = SYMBOL_ICONS[icon]
+  const si = symbol ? undefined : TECH_ICONS[icon]
+  const pathRef = useRef<SVGPathElement>(null)
+  const [, remeasured] = useState(0)
+  const fitted = fit ? fittedBoxes.get(icon) : undefined
+
+  useLayoutEffect(() => {
+    if (!fit || !si || fittedBoxes.has(icon) || !pathRef.current) return
+    try {
+      const b = pathRef.current.getBBox()
+      if (!b.width || !b.height) return
+      const pad = 0.4
+      fittedBoxes.set(icon, { box: `${b.x - pad} ${b.y - pad} ${b.width + pad * 2} ${b.height + pad * 2}`, ratio: (b.width + pad * 2) / (b.height + pad * 2) })
+      remeasured((n) => n + 1)
+    } catch {
+      /* getBBox can fail in old browsers: keep the square box */
+    }
+  }, [fit, si, icon])
+
+  if (symbol) {
+    const { Icon, hex } = symbol
+    return (
+      <Icon
+        className={cn(fit ? 'aspect-square' : '', className, hoverBrand && 'group-hover:text-[var(--brand)]')}
+        style={{ '--brand': readable(hex), ...(color ? { color: readable(hex) } : null) } as CSSProperties}
+        strokeWidth={2.25}
+        aria-hidden="true"
+      />
+    )
+  }
   if (!si) {
     const initials = name
       .replace(/[^A-Za-z0-9 ]/g, ' ')
@@ -51,8 +116,14 @@ export function TechIcon({ icon, name, className = 'size-6', color = false }: { 
     )
   }
   return (
-    <svg viewBox="0 0 24 24" className={className} fill={color ? readable(si.hex) : 'currentColor'} aria-hidden="true">
-      <path d={si.path} />
+    <svg
+      viewBox={fitted?.box ?? '0 0 24 24'}
+      className={cn(className, hoverBrand && 'group-hover:fill-[var(--brand)]')}
+      fill={color ? readable(si.hex) : 'currentColor'}
+      style={{ '--brand': readable(si.hex), ...(fit ? { aspectRatio: String(fitted?.ratio ?? 1) } : null) } as CSSProperties}
+      aria-hidden="true"
+    >
+      <path ref={pathRef} d={si.path} />
     </svg>
   )
 }

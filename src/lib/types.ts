@@ -86,6 +86,8 @@ export interface Project {
   status: ProjectStatus
   published: boolean
   featured: boolean
+  /** Our own product or website, not client work. Shows an “In-house” badge. */
+  inHouse: boolean
   order: number
   createdAt: number
   updatedAt: number

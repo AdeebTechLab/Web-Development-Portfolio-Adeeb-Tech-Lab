@@ -14,11 +14,14 @@ export function ProjectCard({ project, category, className, preview }: { project
       )}
     >
       <div className="relative aspect-[16/10] overflow-hidden border-b border-line">
-        <ProjectVisual project={project} className="transition-transform duration-500 group-hover:scale-[1.03]" />
-        {project.status !== 'completed' && (
-          <span className="absolute left-3 top-3 rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-accent-text backdrop-blur">
-            {STATUS_LABELS[project.status]}
-          </span>
+        <ProjectVisual project={project} logoBadge className="transition-transform duration-500 group-hover:scale-[1.03]" />
+        {(project.status !== 'completed' || project.inHouse) && (
+          <div className="absolute left-3 top-3 flex flex-wrap gap-1.5">
+            {project.inHouse && <span className="rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-ink backdrop-blur">In-house</span>}
+            {project.status !== 'completed' && (
+              <span className="rounded-full bg-page-deep/90 px-2.5 py-1 text-xs font-semibold text-accent-text backdrop-blur">{STATUS_LABELS[project.status]}</span>
+            )}
+          </div>
         )}
       </div>
       <div className="flex flex-1 flex-col gap-2 p-5">
@@ -34,7 +37,10 @@ export function ProjectCard({ project, category, className, preview }: { project
         </h3>
         <p className="line-clamp-2 text-sm text-ink-muted">{project.summary}</p>
         <div className="mt-auto flex items-center justify-between gap-3 pt-3">
-          <p className="truncate text-xs text-ink-faint">{project.technologies.slice(0, 3).join(', ')}</p>
+          <p className="truncate text-xs text-ink-faint" title={project.technologies.join(', ')}>
+            {project.technologies.slice(0, 3).join(' · ')}
+            {project.technologies.length > 3 && ` +${project.technologies.length - 3}`}
+          </p>
           <span className="grid size-8 shrink-0 place-items-center rounded-full border border-line text-ink-muted transition-colors group-hover:border-accent group-hover:bg-accent group-hover:text-on-accent">
             <ArrowUpRight className="size-4" aria-hidden="true" />
           </span>
