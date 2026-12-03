@@ -256,7 +256,7 @@ export function TechStackSection() {
                     className="group flex min-h-11 items-center gap-2.5 rounded-xl border border-line bg-surface px-3.5 py-2.5 text-sm font-semibold text-ink-muted transition-colors hover:border-line-strong hover:text-ink"
                   >
                     <span className="flex h-5 w-7 shrink-0 items-center justify-center">
-                      <TechIcon icon={t.icon} name={t.name} fit hoverBrand className="h-5 max-w-7 transition-colors" />
+                      <TechIcon icon={t.icon} name={t.name} fit color className="h-5 max-w-7 transition-colors" />
                     </span>
                     <span className="min-w-0 truncate">{t.name}</span>
                   </li>

@@ -198,6 +198,10 @@
   }
   .chip-accent { background: var(--accent-soft); color: var(--accent-text); border-color: transparent; }
 
+  /* Technology logo in its brand colour (TechIcon `color`); TechIcon sets one readable shade per theme */
+  .tech-brand { color: var(--brand-on-dark); }
+  [data-theme="light"] .tech-brand { color: var(--brand-on-light); }
+
   .field-label {
     display: block;
     font-size: 0.875rem;
